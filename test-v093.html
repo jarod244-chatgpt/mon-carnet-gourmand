@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#704a32"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><title>Mon Carnet Gourmand</title><style>body{margin:0;background:#f8f0e3;color:#493326;font:16px system-ui}header,main,nav{padding:18px;max-width:760px;margin:auto}header{background:#704a32;color:white}h1,h2{font-family:Georgia}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #cdbba7;border-radius:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:5px 0;background:#fffdf8}button{background:#8d5037;color:white;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px}article{background:#fffaf1;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #5432}label{display:block;margin-top:8px}small{color:#795e49}img{max-width:100%;max-height:240px;border-radius:12px}pre{white-space:pre-wrap;font:inherit} .line{display:flex;gap:8px;align-items:center}.line input{width:auto}header{border-radius:0 0 24px 24px;background:linear-gradient(120deg,#523622,#8d6040);padding:28px 22px}header h1{font-size:32px;margin:12px 0}nav{position:sticky;top:0;background:#f8f0e3;z-index:2;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px;background:#fffaf1;color:#704a32}button:active{opacity:.7}article h2{margin-top:0}main{padding-bottom:50px}.recipe-photo{width:100%;height:150px;object-fit:cover}.tag{display:inline-block;background:#eadbc6;padding:5px 10px;border-radius:20px;font-size:13px}.hero{background:#e9d9bf;padding:20px;border-radius:18px;margin-bottom:16px}button{min-height:44px}input,select,textarea{font-size:16px} .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.categories button{background:#eadbc6;color:#493326;text-align:left;font-size:14px}nav{padding-top: max(18px,env(safe-area-inset-top));} </style><header><small style="color:#f2d9b9">CUISINE • FAMILLE • PARTAGE</small><h1>Mon Carnet Gourmand</h1>Les bonnes recettes se transmettent.<p id="appVersion" style="font-size:12px;margin-bottom:0">Version 0.9.5</p></header><nav id="nav"></nav><main id="main"></main><script>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#704a32"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png"><title>Mon Carnet Gourmand</title><style>body{margin:0;background:#f8f0e3;color:#493326;font:16px system-ui}header,main,nav{padding:18px;max-width:760px;margin:auto}header{background:#704a32;color:white}h1,h2{font-family:Georgia}button,input,select,textarea{font:inherit;padding:12px;border:1px solid #cdbba7;border-radius:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:5px 0;background:#fffdf8}button{background:#8d5037;color:white;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px}article{background:#fffaf1;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #5432}label{display:block;margin-top:8px}small{color:#795e49}img{max-width:100%;max-height:240px;border-radius:12px}pre{white-space:pre-wrap;font:inherit} .line{display:flex;gap:8px;align-items:center}.line input{width:auto}header{border-radius:0 0 24px 24px;background:linear-gradient(120deg,#523622,#8d6040);padding:28px 22px}header h1{font-size:32px;margin:12px 0}nav{position:sticky;top:0;background:#f8f0e3;z-index:2;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px;background:#fffaf1;color:#704a32}button:active{opacity:.7}article h2{margin-top:0}main{padding-bottom:50px}.recipe-photo{width:100%;height:150px;object-fit:cover}.tag{display:inline-block;background:#eadbc6;padding:5px 10px;border-radius:20px;font-size:13px}.hero{background:#e9d9bf;padding:20px;border-radius:18px;margin-bottom:16px}button{min-height:44px}input,select,textarea{font-size:16px} .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.categories button{background:#eadbc6;color:#493326;text-align:left;font-size:14px}nav{padding-top: max(18px,env(safe-area-inset-top));} </style><header><small style="color:#f2d9b9">CUISINE • FAMILLE • PARTAGE</small><h1>Mon Carnet Gourmand</h1>Les bonnes recettes se transmettent.<p id="appVersion" style="font-size:12px;margin-bottom:0">Version 0.9.6</p></header><nav id="nav"></nav><main id="main"></main><script>
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db;try{db=JSON.parse(localStorage.getItem('carnet-v06-test'))}catch{};db=db||{recipes:[],categories:['Entrées','Plats','Desserts','Apéritifs','Pains et pâtisseries','Kenwood','Séchage et conservation'],courses:[],menu:{}};if(!db.categories.includes("Sauces"))db.categories.push("Sauces");
 let store=null,writeQueue=Promise.resolve(),storageFailed=false;
 function openStore(){return new Promise((resolve,reject)=>{let r=indexedDB.open('carnet-gourmand-v093',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Stockage bloqué'))})}
@@ -78,23 +78,34 @@ const originalScaled=scaled;scaled=(r,n)=>originalScaled(r,n).map(grammar);
 let emilySyncBusy=false;
 function mergeEmilyRows(state,rows){
  const received=new Set(Array.isArray(state.emilyReceived)?state.emilyReceived.filter(x=>typeof x==='string'):[]);
+ const photoReceived=new Set(Array.isArray(state.emilyPhotoReceived)?state.emilyPhotoReceived.filter(x=>typeof x==='string'):[]);
  const normalize=v=>String(v||'').normalize('NFC').trim().toLocaleLowerCase('fr');
- let added=0,changed=false;
+ let added=0,photos=0,changed=false;
  for(const row of rows){
-  if(!row||typeof row.id!=='string'||!/^[0-9a-f-]{36}$/i.test(row.id)||received.has(row.id))continue;
+  if(!row||typeof row.id!=='string'||!/^[0-9a-f-]{36}$/i.test(row.id))continue;
   const r=row.data;
   if(!r||typeof r.name!=='string'||!r.name.trim()||r.name.length>300||typeof r.ing!=='string'||!r.ing.trim()||r.ing.length>30000||typeof r.steps!=='string'||r.steps.length>30000||typeof r.cat!=='string'||r.cat.length>100||!Number.isFinite(Number(r.people))||Number(r.people)<1||Number(r.people)>1000)continue;
   const d=safeRecipe(r);
-  if(!state.recipes.some(x=>normalize(x.name)===normalize(d.name))){
-   let id=Date.now();while(state.recipes.some(x=>x.id===String(id)))id++;
-   state.recipes.push({...d,id:String(id),fav:false});
-   if(!state.categories.includes(d.cat))state.categories.push(d.cat);
-   added++;
+  if(d.photo.length>1500000||!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(d.photo))d.photo='';
+  if(!received.has(row.id)){
+   if(!state.recipes.some(x=>normalize(x.name)===normalize(d.name))){
+    let id=Date.now();while(state.recipes.some(x=>x.id===String(id)))id++;
+    state.recipes.push({...d,id:String(id),fav:false});
+    if(!state.categories.includes(d.cat))state.categories.push(d.cat);
+    added++;
+   }
+   received.add(row.id);changed=true;
   }
-  received.add(row.id);changed=true;
+  // A later illustration may fill an empty photo, only on a uniquely matching
+  // recipe. Never overwrite an existing image or resurrect a deleted recipe.
+  if(d.photo&&!photoReceived.has(row.id)){
+   const matches=state.recipes.filter(x=>normalize(x.name)===normalize(d.name)&&x.url===d.url&&x.ing===d.ing&&x.steps===d.steps);
+   if(matches.length===1&&!matches[0].photo){matches[0].photo=d.photo;photos++;}
+   photoReceived.add(row.id);changed=true;
+  }
  }
- if(changed)state.emilyReceived=[...received];
- return {added,changed};
+ if(changed){state.emilyReceived=[...received];state.emilyPhotoReceived=[...photoReceived];}
+ return {added,photos,changed};
 }
 function emilyStatus(text){const el=$('emilySyncStatus');if(el)el.textContent=text;}
 async function syncEmilyInbox(manual=false){
@@ -115,12 +126,12 @@ async function syncEmilyInbox(manual=false){
   if(persisted!==JSON.stringify(db)){emilyStatus('Une autre modification est en cours. Rouvrez le carnet avant la synchronisation.');return;}
   const result=mergeEmilyRows(db,rows);
   if(result.changed&&!await save()){emilyStatus('Recettes non sauvegardées. Exportez le carnet.');return;}
-  if(result.added&&$('q')&&$('cat')&&$('list')){
+  if((result.added||result.photos)&&$('q')&&$('cat')&&$('list')){
    const h=document.querySelector('.hero h2'),p=document.querySelector('.hero p');if(p)p.textContent=db.recipes.length+' recette(s) · '+db.categories.length+' catégories';
    const select=$('cat'),val=select.value;select.innerHTML='<option value="">Toutes les catégories</option>'+db.categories.map(x=>'<option>'+esc(x)+'</option>').join('');select.value=val;
    listing(h?.textContent==='Favoris');
   }
-  emilyStatus(result.added?result.added+' recette(s) ajoutée(s) à votre carnet.':'Carnet à jour.');
+  emilyStatus(result.added||result.photos?result.added+' recette(s) et '+result.photos+' photo(s) ajoutée(s) à votre carnet.':'Carnet à jour.');
  }catch(e){emilyStatus('Synchronisation indisponible. Vos recettes locales restent intactes.');}
  finally{emilySyncBusy=false;}
 }
